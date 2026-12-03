@@ -756,3 +756,28 @@ body.is-loaded .hero__quote { opacity: 1; transform: none; }
   .price:active { transform: translateY(-4px); }
   a, button { -webkit-tap-highlight-color: transparent; }
 }
+
+/* Отзывы: ссылки на 2ГИС */
+.reviews__more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 32px; margin-top: 44px; }
+.reviews__leave { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 3px; }
+@media (hover: hover) { .reviews__leave:hover { color: var(--gold); } }
+
+/* Соцсети в подвале */
+.footer__social { display: flex; gap: 10px; }
+.social {
+  height: 42px; min-width: 42px; padding: 0 12px; border-radius: 100px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.75);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+}
+@media (hover: hover) { .social:hover { background: #fff; color: var(--ink); border-color: #fff; } }
+@media (hover: none) { .social:active { background: #fff; color: var(--ink); } }
+
+.footer__nav { flex-wrap: wrap; row-gap: 10px; }
+.footer__nav a { white-space: nowrap; }
+@media (max-width: 600px) {
+  .footer { padding-bottom: 100px; }
+  .footer__nav { gap: 10px 24px; }
+  .btn { letter-spacing: .08em; padding: 0 22px; }
+}
