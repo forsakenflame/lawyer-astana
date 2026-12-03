@@ -12,16 +12,44 @@
   toTopNow();
   window.addEventListener('pageshow', toTopNow);
 
+  /* Плавная прокрутка к разделам: медленный разгон и мягкое торможение.
+     Длительность зависит от расстояния: от 0,9 до 2 секунд. */
+  const SCROLL_OFFSET = 80; // высота шапки
+  let scrollAnim = null;
+  const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const stopScroll = () => { if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = null; } };
+
+  const smoothScrollTo = (targetY) => {
+    stopScroll();
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    const to = Math.max(0, Math.min(targetY, maxY));
+    const from = window.scrollY;
+    const dist = to - from;
+    if (reduceMotion || Math.abs(dist) < 2) { window.scrollTo({ top: to, behavior: 'instant' }); return; }
+    const duration = Math.min(2000, Math.max(900, Math.abs(dist) * 0.35));
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      window.scrollTo({ top: from + dist * easeInOutCubic(t), behavior: 'instant' });
+      scrollAnim = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    scrollAnim = requestAnimationFrame(step);
+  };
+  // если человек сам крутит колесо или касается экрана — отдаём управление ему
+  ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, stopScroll, { passive: true }));
+
   // ссылки на разделы прокручивают плавно, но не меняют адрес страницы
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute('href').slice(1);
-    const target = id === 'top' ? document.body : document.getElementById(id);
-    if (!target) return;
+    const target = id === 'top' ? null : document.getElementById(id);
+    if (id !== 'top' && !target) return;
     e.preventDefault();
-    if (id === 'top') window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-    else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const y = target ? target.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET : 0;
+    // меню на телефоне закрывается ~0,5 с — начинаем прокрутку чуть позже, чтобы не дёргалось
+    const delay = a.closest('.nav') && window.innerWidth <= 920 ? 350 : 0;
+    setTimeout(() => smoothScrollTo(y), delay);
   });
 
   /* ---------- Preloader ---------- */
