@@ -111,7 +111,11 @@
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
+      const el = entry.target;
+      el.classList.add('is-visible');
+      // после появления снимаем классы, чтобы вернуть элементу его собственные ховер-переходы
+      const delay = parseFloat(el.style.getPropertyValue('--rd')) || 0;
+      setTimeout(() => el.classList.remove('reveal', 'is-visible'), 1200 + delay * 1000);
       revealObserver.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
@@ -163,19 +167,6 @@
     if (!ticking) { requestAnimationFrame(onFrame); ticking = true; }
   }, { passive: true });
   onFrame();
-
-  /* ---------- Magnetic buttons ---------- */
-  if (!isTouch && !reduceMotion) {
-    document.querySelectorAll('.magnetic').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
 
   /* ---------- Service cards: fill from cursor ---------- */
   document.querySelectorAll('.service').forEach((card) => {
