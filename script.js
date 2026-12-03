@@ -3,6 +3,27 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none)').matches;
 
+  /* ---------- Always open at the top ----------
+     Браузер запоминает, где ты был, и после обновления возвращает туда же,
+     а ссылки меню добавляли в адрес #process и т.п. — поэтому сайт мог открыться посередине. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const toTopNow = () => window.scrollTo({ top: 0, behavior: 'instant' });
+  toTopNow();
+  window.addEventListener('pageshow', toTopNow);
+
+  // ссылки на разделы прокручивают плавно, но не меняют адрес страницы
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id === 'top' ? document.body : document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (id === 'top') window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
   /* ---------- Preloader ---------- */
   const finishLoading = () => {
     if (body.classList.contains('is-loaded')) return;
