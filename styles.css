@@ -726,3 +726,6 @@ body.is-loaded .hero__quote { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   html { scroll-behavior: auto; }
 }
+
+.form__hint { margin-top: -10px; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.45); text-align: center; }
+.contacts__map.link-line { display: table; }

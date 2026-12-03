@@ -61,6 +61,20 @@
   document.fonts && document.fonts.ready.then(movePill);
   applyLang();
 
+  /* ---------- WhatsApp links with a ready message ---------- */
+  const WA_NUMBER = '77719078622';
+  const waText = {
+    ru: 'Здравствуйте! Я с сайта, хочу записаться на консультацию.',
+    kk: 'Сәлеметсіз бе! Сайттан жазып отырмын, кеңеске жазылғым келеді.'
+  };
+  const updateWaLinks = () => {
+    document.querySelectorAll('[data-wa]').forEach((a) => {
+      a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText[lang])}`;
+    });
+  };
+  updateWaLinks();
+  document.addEventListener('langchange', updateWaLinks);
+
   /* ---------- Year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -301,12 +315,28 @@
     setInvalid(agree, badAgree);
     if (badName || badPhone || badAgree) return;
 
-    // TODO: подключить отправку (Telegram-бот / почта / CRM)
+    // Заявка уходит в WhatsApp юриста: открываем чат с готовым текстом
+    const kk = lang === 'kk';
+    const topicText = topic.value ? topic.options[topic.selectedIndex].text.trim() : '';
+    const msg = document.getElementById('message').value.trim();
+    const lines = [
+      kk ? 'Сәлеметсіз бе! Сайттан өтінім.' : 'Здравствуйте! Заявка с сайта.',
+      '',
+      `${kk ? 'Аты' : 'Имя'}: ${nameInput.value.trim()}`,
+      `${kk ? 'Телефон' : 'Телефон'}: ${phone.value}`,
+    ];
+    if (topicText) lines.push(`${kk ? 'Бағыты' : 'Направление'}: ${topicText}`);
+    if (msg) lines.push(`${kk ? 'Жағдай' : 'Ситуация'}: ${msg}`);
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+    const win = window.open(url, '_blank', 'noopener');
+    if (!win) window.location.href = url; // если браузер заблокировал новое окно
+
     submitBtn.classList.add('is-loading');
     setTimeout(() => {
       submitBtn.classList.remove('is-loading');
       form.classList.add('is-sent');
-    }, 1200);
+    }, 600);
   });
 
   document.getElementById('formReset').addEventListener('click', () => {
