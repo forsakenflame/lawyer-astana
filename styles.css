@@ -713,6 +713,14 @@ body.is-loaded .hero__quote { opacity: 1; transform: none; }
   .marquee span { font-size: 24px; }
 }
 
+@media (max-width: 380px) {
+  .logo { gap: 8px; }
+  .logo__mark { width: 34px; height: 34px; font-size: 17px; }
+  .logo__name { font-size: 15px; }
+  .logo__role { font-size: 9px; letter-spacing: .1em; }
+  .lang__btn { min-width: 30px; padding: 0 5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   html { scroll-behavior: auto; }
