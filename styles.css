@@ -135,14 +135,21 @@ body.is-loaded .preloader { transform: translateY(-100%); }
   width: 44px; height: 44px; display: grid; place-items: center;
   border: 1px solid var(--ink); border-radius: 50%;
   font-family: var(--serif); font-size: 24px; line-height: 1;
+  padding-bottom: .17em; /* у буквы «Д» тяжёлое основание — поднимаем её к оптическому центру */
   transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease), transform .8s var(--ease);
 }
-.logo:hover .logo__mark { background: var(--ink); color: #fff; transform: rotate(360deg); }
+/* на компьютере — ховер; на телефоне — переключение по нажатию (класс .is-dark из script.js) */
+@media (hover: hover) {
+  .logo:hover .logo__mark { background: var(--ink); color: #fff; transform: rotate(360deg); }
+  .logo--light:hover .logo__mark { background: #fff; color: var(--ink); }
+}
+.logo.is-dark .logo__mark { background: var(--ink); color: #fff; transform: rotate(360deg); }
+.logo--light.is-dark .logo__mark { background: #fff; color: var(--ink); }
+.logo { -webkit-tap-highlight-color: transparent; }
 .logo__text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo__name { font-family: var(--serif); font-size: 21px; font-weight: 600; }
 .logo__role { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .logo--light .logo__mark { border-color: rgba(255,255,255,.5); }
-.logo--light:hover .logo__mark { background: #fff; color: var(--ink); }
 .logo--light .logo__role { color: rgba(255,255,255,.5); }
 
 .nav { display: flex; gap: 32px; }

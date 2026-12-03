@@ -75,6 +75,13 @@
   updateWaLinks();
   document.addEventListener('langchange', updateWaLinks);
 
+  /* ---------- Logo circle: tap toggles dark/light on touch screens ---------- */
+  if (isTouch) {
+    document.querySelectorAll('.logo').forEach((logo) => {
+      logo.addEventListener('click', () => logo.classList.toggle('is-dark'));
+    });
+  }
+
   /* ---------- Year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 
