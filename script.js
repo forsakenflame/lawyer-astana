@@ -79,10 +79,17 @@
     langPill.style.transform = `translateX(${active.offsetLeft}px)`;
   };
 
+  const ariaEls = [...document.querySelectorAll('[data-i18n-aria]')];
+  const ruAria = new Map(ariaEls.map((el) => [el, el.getAttribute('aria-label')]));
+
   const applyLang = () => {
     i18nEls.forEach((el) => {
       const kk = window.I18N_KK[el.dataset.i18n];
       el.innerHTML = lang === 'kk' && kk ? kk : ruText.get(el);
+    });
+    ariaEls.forEach((el) => {
+      const kk = window.I18N_KK[el.dataset.i18nAria];
+      el.setAttribute('aria-label', lang === 'kk' && kk ? kk : ruAria.get(el));
     });
     document.documentElement.lang = lang === 'kk' ? 'kk' : 'ru';
     langBtns.forEach((b) => {

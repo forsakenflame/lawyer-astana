@@ -159,7 +159,10 @@ window.I18N_KK = {
   /* служебные подписи для кнопок (aria) */
   'aria.menuOpen': 'Мәзірді ашу',
   'aria.menuClose': 'Мәзірді жабу',
-  'aria.review': 'Пікір'
+  'aria.review': 'Пікір',
+  'aria.prev': 'Алдыңғы пікір',
+  'aria.next': 'Келесі пікір',
+  'aria.top': 'Жоғарыға'
 };
 
 window.I18N_RU_ARIA = {
