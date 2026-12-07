@@ -67,20 +67,9 @@
   const ruText = new Map(i18nEls.map((el) => [el, el.innerHTML]));
   const langBtns = [...document.querySelectorAll('.lang__btn')];
   const langPill = document.querySelector('.lang__pill');
-  // Язык при первом визите — по настройкам телефона/браузера посетителя:
-  // смотрим его языки по порядку, первый из казахского/русского и побеждает.
-  // Если ни того, ни другого нет — русский.
-  const detectLang = () => {
-    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    for (const l of prefs) {
-      const code = String(l).toLowerCase();
-      if (code.startsWith('kk')) return 'kk';
-      if (code.startsWith('ru')) return 'ru';
-    }
-    return 'ru';
-  };
-  let lang = detectLang();
-  // Если человек уже сам выбирал язык кнопкой — его выбор важнее
+  // По умолчанию — казахский (государственный язык; основная аудитория юриста
+  // казахоязычная). Если человек уже сам выбрал язык кнопкой — его выбор важнее.
+  let lang = 'kk';
   try {
     const saved = localStorage.getItem('lang');
     if (saved === 'kk' || saved === 'ru') lang = saved;
