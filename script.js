@@ -62,13 +62,29 @@
   window.addEventListener('load', () => setTimeout(finishLoading, reduceMotion ? 0 : 1100));
   setTimeout(finishLoading, 2500); // fallback, если шрифты долго грузятся
 
-  /* ---------- Language (RU / KZ) ---------- */
+  /* ---------- Language (KZ / RU) ---------- */
   const i18nEls = [...document.querySelectorAll('[data-i18n]')];
   const ruText = new Map(i18nEls.map((el) => [el, el.innerHTML]));
   const langBtns = [...document.querySelectorAll('.lang__btn')];
   const langPill = document.querySelector('.lang__pill');
-  let lang = 'ru';
-  try { lang = localStorage.getItem('lang') === 'kk' ? 'kk' : 'ru'; } catch (e) {}
+  // Язык при первом визите — по настройкам телефона/браузера посетителя:
+  // смотрим его языки по порядку, первый из казахского/русского и побеждает.
+  // Если ни того, ни другого нет — русский.
+  const detectLang = () => {
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (const l of prefs) {
+      const code = String(l).toLowerCase();
+      if (code.startsWith('kk')) return 'kk';
+      if (code.startsWith('ru')) return 'ru';
+    }
+    return 'ru';
+  };
+  let lang = detectLang();
+  // Если человек уже сам выбирал язык кнопкой — его выбор важнее
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'kk' || saved === 'ru') lang = saved;
+  } catch (e) {}
 
   const t = (key) => (lang === 'kk' ? window.I18N_KK[key] : window.I18N_RU_ARIA[key]) || key;
 
