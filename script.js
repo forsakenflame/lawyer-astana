@@ -404,7 +404,6 @@
 
   document.getElementById('formReset').addEventListener('click', () => {
     form.reset();
-    agree.checked = true;
     syncTopic();
     form.classList.remove('is-sent');
   });
