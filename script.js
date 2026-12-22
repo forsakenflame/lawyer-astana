@@ -57,7 +57,6 @@
     if (body.classList.contains('is-loaded')) return;
     body.classList.add('is-loaded');
     body.classList.remove('is-loading');
-    startCounters();
   };
   window.addEventListener('load', () => setTimeout(finishLoading, reduceMotion ? 0 : 1100));
   setTimeout(finishLoading, 2500); // fallback, если шрифты долго грузятся
@@ -209,23 +208,6 @@
     revealObserver.observe(el);
   });
 
-  /* ---------- Counters ---------- */
-  function startCounters() {
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const target = +el.dataset.count;
-      if (reduceMotion) { el.textContent = target; return; }
-      const duration = 2000;
-      const start = performance.now() + 1200;
-      const tick = (now) => {
-        const t = Math.min(Math.max((now - start) / duration, 0), 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-        el.textContent = Math.round(target * eased);
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }
-
   /* ---------- Parallax photo + process progress ---------- */
   const parallaxEls = document.querySelectorAll('.parallax');
   const process = document.querySelector('.process');
@@ -275,59 +257,25 @@
     });
   });
 
-  /* ---------- Reviews slider ---------- */
-  const track = document.getElementById('revTrack');
-  const slider = track.parentElement;
-  const slides = [...track.children];
-  const prev = document.getElementById('revPrev');
-  const next = document.getElementById('revNext');
-  const dotsWrap = document.getElementById('revDots');
-  let index = 0;
-
-  const perView = () => (window.innerWidth > 920 ? 2 : 1);
-  const maxIndex = () => Math.max(slides.length - perView(), 0);
-
-  const buildDots = () => {
-    dotsWrap.innerHTML = '';
-    for (let i = 0; i <= maxIndex(); i++) {
-      const d = document.createElement('button');
-      d.setAttribute('aria-label', `${t('aria.review')} ${i + 1}`);
-      d.addEventListener('click', () => go(i));
-      dotsWrap.appendChild(d);
-    }
-  };
-  const go = (i) => {
-    index = Math.min(Math.max(i, 0), maxIndex());
-    const gap = parseFloat(getComputedStyle(track).gap) || 0;
-    const offset = index * (slides[0].offsetWidth + gap);
-    track.style.transform = `translateX(${-offset}px)`;
-    prev.disabled = index === 0;
-    next.disabled = index === maxIndex();
-    [...dotsWrap.children].forEach((d, k) => d.classList.toggle('is-active', k === index));
-  };
-  prev.addEventListener('click', () => go(index - 1));
-  next.addEventListener('click', () => go(index + 1));
-  window.addEventListener('resize', () => { buildDots(); go(index); });
   document.addEventListener('langchange', () => {
-    buildDots(); go(index);
     burger.setAttribute('aria-label', t(nav.classList.contains('is-open') ? 'aria.menuClose' : 'aria.menuOpen'));
   });
-  buildDots();
-  go(0);
 
-  // drag / swipe
-  let startX = 0, dx = 0, dragging = false;
-  slider.addEventListener('pointerdown', (e) => {
-    dragging = true; startX = e.clientX; dx = 0;
-    slider.classList.add('is-dragging');
-  });
-  window.addEventListener('pointermove', (e) => { if (dragging) dx = e.clientX - startX; });
-  window.addEventListener('pointerup', () => {
-    if (!dragging) return;
-    dragging = false;
-    slider.classList.remove('is-dragging');
-    if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
-  });
+  /* ---------- Рабочее время (Астана, UTC+5): 10:00–18:00 ежедневно ---------- */
+  const badge = document.getElementById('badge');
+  const updateBadge = () => {
+    const hour = (new Date().getUTCHours() + 5) % 24;
+    badge.classList.toggle('is-closed', hour < 10 || hour >= 18);
+  };
+  updateBadge();
+  setInterval(updateBadge, 60000);
+
+  /* ---------- Нижняя панель на телефоне: прячется, когда контакты и так на экране ---------- */
+  const quickbar = document.getElementById('quickbar');
+  new IntersectionObserver(([entry]) => {
+    const pastTop = entry.boundingClientRect.top < window.innerHeight;
+    quickbar.classList.toggle('is-off', entry.isIntersecting || pastTop);
+  }, { rootMargin: '0px 0px -80px 0px' }).observe(document.getElementById('contacts'));
 
   /* ---------- Accordion ---------- */
   document.querySelectorAll('.acc').forEach((acc) => {
@@ -359,6 +307,16 @@
     phone.value = out;
   });
 
+  // набрали без кода страны, «701 123 45 67»: 10 цифр с семёрки, дописываем +7
+  const completePhone = () => {
+    const d = phone.value.replace(/\D/g, '');
+    if (d.length === 10 && d[0] === '7') {
+      phone.value = '7' + d;
+      phone.dispatchEvent(new Event('input'));
+    }
+  };
+  phone.addEventListener('blur', completePhone);
+
   /* ---------- Form ---------- */
   const form = document.getElementById('form');
   const nameInput = document.getElementById('name');
@@ -369,19 +327,27 @@
     const wrap = el.closest('.field') || el.closest('.check');
     wrap.classList.remove('is-invalid');
     if (bad) { void wrap.offsetWidth; wrap.classList.add('is-invalid'); }
+    // экранный диктор: поле с ошибкой и её текст
+    el.toggleAttribute('aria-invalid', bad);
+    if (bad) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', el.id + 'Err'); }
+    else el.removeAttribute('aria-describedby');
   };
   [nameInput, phone].forEach((el) => el.addEventListener('input', () => setInvalid(el, false)));
   agree.addEventListener('change', () => setInvalid(agree, false));
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    completePhone();
     const badName = nameInput.value.trim().length < 2;
     const badPhone = phone.value.replace(/\D/g, '').length !== 11;
     const badAgree = !agree.checked;
     setInvalid(nameInput, badName);
     setInvalid(phone, badPhone);
     setInvalid(agree, badAgree);
-    if (badName || badPhone || badAgree) return;
+    if (badName || badPhone || badAgree) {
+      (badName ? nameInput : badPhone ? phone : agree).focus();
+      return;
+    }
 
     // Заявка уходит в WhatsApp юриста: открываем чат с готовым текстом
     const kk = lang === 'kk';
@@ -397,8 +363,11 @@
     if (msg) lines.push(`${kk ? 'Жағдай' : 'Ситуация'}: ${msg}`);
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 
-    const win = window.open(url, '_blank', 'noopener');
-    if (!win) window.location.href = url; // если браузер заблокировал новое окно
+    // без 'noopener' в параметрах: с ним window.open всегда возвращает null,
+    // и сайт вдобавок сам уходил бы в WhatsApp
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url; // если браузер заблокировал новое окно
 
     submitBtn.classList.add('is-loading');
     setTimeout(() => {

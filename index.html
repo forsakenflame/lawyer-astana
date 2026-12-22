@@ -22,6 +22,24 @@
   <meta property="og:image:alt" content="Заңгер Даулетхан Ахметов, Астана / Юрист Даулетхан Ахметов, Астана" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- Данные для поисковиков: только подтверждённые -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Даулетхан Ахметов",
+    "description": "Заңгер, Астана. Юрист по делам граждан: семейные, жилищные, наследственные и трудовые споры.",
+    "url": "https://forsakenflame.github.io/lawyer-astana/",
+    "image": "https://forsakenflame.github.io/lawyer-astana/img/og.jpg",
+    "telephone": "+77719078622",
+    "address": { "@type": "PostalAddress", "streetAddress": "ул. Беимбет Майлин, 19, 3 этаж, офис 303", "addressLocality": "Астана", "addressCountry": "KZ" },
+    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "18:00" },
+    "areaServed": "KZ",
+    "availableLanguage": ["kk", "ru"],
+    "sameAs": ["https://www.instagram.com/dauletkhan_akhmetov/", "https://2gis.kz/astana/firm/70000001113478653"]
+  }
+  </script>
+
   <!-- Иконка сайта -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
@@ -29,7 +47,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
+  <!-- Если скрипты выключены: без заставки, всё видно сразу -->
+  <noscript><style>
+    .preloader { display: none !important; }
+    .reveal.reveal, .reveal-up, .hero__badge, .hero__quote { opacity: 1 !important; transform: none !important; }
+    .hero__title .line > span { transform: none !important; }
+    .hero__photo { clip-path: none !important; }
+    .acc__body { grid-template-rows: 1fr !important; }
+    .acc__inner { visibility: visible !important; }
+    body.is-loading { overflow: auto !important; }
+  </style></noscript>
 </head>
 <body class="is-loading">
 
@@ -100,21 +128,6 @@
             </a>
             <a href="#services" class="btn btn--ghost"><span data-i18n="hero.btn2">Направления работы</span></a>
           </div>
-          <!-- Цифры условные — заменить реальными -->
-          <div class="hero__stats reveal-up" style="--d: 1.2s">
-            <div class="stat">
-              <span class="stat__num" data-count="10">0</span><span class="stat__plus">+</span>
-              <span class="stat__label" data-i18n="stat.years">лет практики</span>
-            </div>
-            <div class="stat">
-              <span class="stat__num" data-count="500">0</span><span class="stat__plus">+</span>
-              <span class="stat__label" data-i18n="stat.cases">решённых дел</span>
-            </div>
-            <div class="stat">
-              <span class="stat__num" data-count="94">0</span><span class="stat__plus">%</span>
-              <span class="stat__label" data-i18n="stat.win">в пользу клиента</span>
-            </div>
-          </div>
         </div>
 
         <div class="hero__visual">
@@ -122,11 +135,13 @@
           <figure class="hero__photo">
             <img src="img/lawyer.jpg" alt="Юрист Даулетхан Ахметов" class="parallax" data-speed="0.06" width="1055" height="1319" fetchpriority="high" />
           </figure>
-          <div class="hero__badge">
+          <div class="hero__badge" id="badge">
             <span class="hero__badge-dot"></span>
             <div>
-              <strong data-i18n="badge.title">Принимаю обращения</strong>
-              <span data-i18n="badge.text">Ответ в течение 30 минут</span>
+              <strong class="when-open" data-i18n="badge.title">Принимаю обращения</strong>
+              <span class="when-open" data-i18n="badge.text">Ответ в течение 30 минут</span>
+              <strong class="when-closed" data-i18n="badge.titleOff">Сейчас нерабочее время</strong>
+              <span class="when-closed" data-i18n="badge.textOff">Напишите, отвечу с 10:00</span>
             </div>
           </div>
           <div class="hero__quote">
@@ -145,8 +160,8 @@
     <!-- Marquee -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span data-i18n="mq.1">Семейные споры</span><i>✦</i><span data-i18n="mq.2">Жилищные вопросы</span><i>✦</i><span data-i18n="mq.3">Наследство</span><i>✦</i><span data-i18n="mq.4">Трудовые споры</span><i>✦</i><span data-i18n="mq.5">Защита потребителей</span><i>✦</i><span data-i18n="mq.6">Взыскание долгов</span><i>✦</i><span data-i18n="mq.7">ДТП и страховые</span><i>✦</i>
-        <span data-i18n="mq.1">Семейные споры</span><i>✦</i><span data-i18n="mq.2">Жилищные вопросы</span><i>✦</i><span data-i18n="mq.3">Наследство</span><i>✦</i><span data-i18n="mq.4">Трудовые споры</span><i>✦</i><span data-i18n="mq.5">Защита потребителей</span><i>✦</i><span data-i18n="mq.6">Взыскание долгов</span><i>✦</i><span data-i18n="mq.7">ДТП и страховые</span><i>✦</i>
+        <span data-i18n="mq.1">Семейные споры</span><i>✦</i><span data-i18n="mq.2">Жилищные вопросы</span><i>✦</i><span data-i18n="mq.3">Наследство</span><i>✦</i><span data-i18n="mq.4">Трудовые споры</span><i>✦</i><span data-i18n="mq.5">Защита потребителей</span><i>✦</i><span data-i18n="mq.6">Взыскание долгов</span><i>✦</i>
+        <span data-i18n="mq.1">Семейные споры</span><i>✦</i><span data-i18n="mq.2">Жилищные вопросы</span><i>✦</i><span data-i18n="mq.3">Наследство</span><i>✦</i><span data-i18n="mq.4">Трудовые споры</span><i>✦</i><span data-i18n="mq.5">Защита потребителей</span><i>✦</i><span data-i18n="mq.6">Взыскание долгов</span><i>✦</i>
       </div>
     </div>
 
@@ -159,7 +174,7 @@
         </div>
         <div class="about__right">
           <p class="about__text reveal" data-i18n="about.p1">
-            Я веду дела граждан в Астане больше десяти лет. За это время понял главное:
+            Я веду дела граждан в Астане и убеждён в главном:
             людям нужен не просто специалист по законам, а человек, который объяснит всё
             простыми словами, честно оценит шансы и будет рядом на каждом этапе.
           </p>
@@ -188,41 +203,41 @@
             <p class="eyebrow reveal" data-i18n="nav.services">Услуги</p>
             <h2 class="title reveal" data-i18n="services.title">С чем я <em>помогаю</em></h2>
           </div>
-          <p class="section-head__text reveal" data-i18n="services.text">Веду дела от первой консультации до исполнения решения суда. Выберите направление, чтобы узнать подробнее.</p>
+          <p class="section-head__text reveal" data-i18n="services.text">Веду дела от первой консультации до исполнения решения суда.</p>
         </div>
 
         <div class="services__grid">
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">01</span>
             <h3 class="service__title" data-i18n="s1.t">Семейные споры</h3>
             <p class="service__text" data-i18n="s1.d">Развод, раздел имущества, алименты, определение места жительства детей, брачные договоры.</p>
             <a href="#contacts" class="service__link" data-service="family"><span data-i18n="s.link">Обсудить дело</span> <span>→</span></a>
           </article>
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">02</span>
             <h3 class="service__title" data-i18n="s2.t">Жильё и недвижимость</h3>
             <p class="service__text" data-i18n="s2.d">Сделки с квартирами, споры с застройщиками, выселение, признание права собственности.</p>
             <a href="#contacts" class="service__link" data-service="housing"><span data-i18n="s.link">Обсудить дело</span> <span>→</span></a>
           </article>
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">03</span>
             <h3 class="service__title" data-i18n="s3.t">Наследство</h3>
             <p class="service__text" data-i18n="s3.d">Оформление наследства, восстановление сроков, оспаривание завещаний, раздел наследства.</p>
             <a href="#contacts" class="service__link" data-service="inheritance"><span data-i18n="s.link">Обсудить дело</span> <span>→</span></a>
           </article>
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">04</span>
             <h3 class="service__title" data-i18n="s4.t">Трудовые споры</h3>
             <p class="service__text" data-i18n="s4.d">Незаконное увольнение, невыплата зарплаты, восстановление на работе, компенсации.</p>
             <a href="#contacts" class="service__link" data-service="labor"><span data-i18n="s.link">Обсудить дело</span> <span>→</span></a>
           </article>
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">05</span>
             <h3 class="service__title" data-i18n="s5.t">Защита потребителей</h3>
             <p class="service__text" data-i18n="s5.d">Возврат денег за товары и услуги, некачественный ремонт, споры с банками и страховыми.</p>
             <a href="#contacts" class="service__link" data-service="consumer"><span data-i18n="s.link">Обсудить дело</span> <span>→</span></a>
           </article>
-          <article class="service reveal" tabindex="0">
+          <article class="service reveal">
             <span class="service__num">06</span>
             <h3 class="service__title" data-i18n="s6.t">Долги и взыскание</h3>
             <p class="service__text" data-i18n="s6.d">Взыскание долгов по распискам, защита от кредиторов, работа с частными судебными исполнителями.</p>
@@ -276,15 +291,14 @@
       <div class="container">
         <div class="section-head section-head--center">
           <p class="eyebrow reveal" data-i18n="prices.eyebrow">Стоимость</p>
-          <h2 class="title reveal" data-i18n="prices.title">Прозрачные <em>цены</em></h2>
-          <p class="section-head__text reveal" data-i18n="prices.text">Точную стоимость назову после первой консультации. Никаких скрытых платежей.</p>
+          <h2 class="title reveal" data-i18n="prices.title">Цена <em>известна заранее</em></h2>
+          <p class="section-head__text reveal" data-i18n="prices.text">Стоимость зависит от дела. Называю её после первой консультации и закрепляю в договоре.</p>
         </div>
 
         <div class="prices__grid">
           <div class="price reveal">
             <h3 class="price__name" data-i18n="p1.t">Консультация</h3>
             <p class="price__desc" data-i18n="p1.d">Разбор ситуации и план действий</p>
-            <div class="price__value" data-i18n="p1.v"><span class="price__from">от</span> 10 000 <span class="price__cur">₸</span></div>
             <ul class="price__list">
               <li data-i18n="p1.l1">Устно, в офисе или онлайн</li>
               <li data-i18n="p1.l2">Анализ документов</li>
@@ -295,10 +309,8 @@
           </div>
 
           <div class="price price--featured reveal">
-            <span class="price__tag" data-i18n="p2.tag">Чаще выбирают</span>
             <h3 class="price__name" data-i18n="p2.t">Документы</h3>
             <p class="price__desc" data-i18n="p2.d">Подготовка под ключ</p>
-            <div class="price__value" data-i18n="p2.v"><span class="price__from">от</span> 25 000 <span class="price__cur">₸</span></div>
             <ul class="price__list">
               <li data-i18n="p2.l1">Иски, претензии, жалобы</li>
               <li data-i18n="p2.l2">Договоры и соглашения</li>
@@ -311,7 +323,6 @@
           <div class="price reveal">
             <h3 class="price__name" data-i18n="p3.t">Ведение дела</h3>
             <p class="price__desc" data-i18n="p3.d">Полное сопровождение в суде</p>
-            <div class="price__value" data-i18n="p3.v"><span class="price__from">от</span> 150 000 <span class="price__cur">₸</span></div>
             <ul class="price__list">
               <li data-i18n="p3.l1">Стратегия и все документы</li>
               <li data-i18n="p3.l2">Участие во всех заседаниях</li>
@@ -324,51 +335,19 @@
       </div>
     </section>
 
-    <!-- Отзывы — тестовые тексты, заменить реальными -->
+    <!-- Отзывы: приглашение оставить отзыв. Цитаты добавлять, когда юрист даст настоящие -->
     <section class="section reviews" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow reveal" data-i18n="reviews.eyebrow">Отзывы</p>
-            <h2 class="title reveal" data-i18n="reviews.title">Что говорят <em>клиенты</em></h2>
-          </div>
-          <div class="reviews__nav reveal">
-            <button class="round-btn" id="revPrev" aria-label="Предыдущий отзыв" data-i18n-aria="aria.prev">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <button class="round-btn" id="revNext" aria-label="Следующий отзыв" data-i18n-aria="aria.next">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
+      <div class="container reviews__inner">
+        <div>
+          <p class="eyebrow reveal" data-i18n="reviews.eyebrow">Отзывы</p>
+          <h2 class="title reveal" data-i18n="reviews.title">Уже обращались <em>ко мне?</em></h2>
+          <p class="reviews__text reveal" data-i18n="reviews.text">Расскажите в 2ГИС, как всё прошло. Ваш отзыв поможет тем, кто сейчас ищет юриста.</p>
         </div>
-
-        <div class="reviews__slider reveal">
-          <div class="reviews__track" id="revTrack">
-            <blockquote class="review">
-              <p>«Помог с разделом квартиры после развода. Всё объяснил, держал в курсе каждого шага. Дело решилось мировым соглашением без долгих судов.»</p>
-              <footer><span class="review__avatar">А</span><div><strong>Айгерим</strong><span data-i18n="r1.c">Семейный спор</span></div></footer>
-            </blockquote>
-            <blockquote class="review">
-              <p>«Восстановили срок для принятия наследства, хотя я уже думала, что всё потеряно. Спасибо за терпение и внимание к деталям.»</p>
-              <footer><span class="review__avatar">Г</span><div><strong>Гульнара</strong><span data-i18n="r2.c">Наследство</span></div></footer>
-            </blockquote>
-            <blockquote class="review">
-              <p>«Работодатель не выплатил зарплату за три месяца. Через суд взыскали всё, плюс компенсацию. Очень спокойный и уверенный специалист.»</p>
-              <footer><span class="review__avatar">Д</span><div><strong>Данияр</strong><span data-i18n="r3.c">Трудовой спор</span></div></footer>
-            </blockquote>
-            <blockquote class="review">
-              <p>«Застройщик затянул сдачу дома на год. Получили неустойку, о которой я даже не знал. Рекомендую всем знакомым.»</p>
-              <footer><span class="review__avatar">Е</span><div><strong>Ерлан</strong><span data-i18n="r4.c">Недвижимость</span></div></footer>
-            </blockquote>
-          </div>
-        </div>
-        <div class="reviews__dots" id="revDots"></div>
-        <div class="reviews__more">
-          <a href="https://2gis.kz/astana/firm/70000001113478653/tab/reviews" target="_blank" rel="noopener" class="btn btn--ghost">
-            <span data-i18n="reviews.2gis">Все отзывы в 2ГИС</span>
+        <div class="reviews__more reveal">
+          <a href="https://2gis.kz/astana/firm/70000001113478653/tab/reviews" target="_blank" rel="noopener" class="btn btn--dark">
+            <span data-i18n="reviews.2gis">Оставить отзыв в 2ГИС</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a href="https://2gis.kz/astana/firm/70000001113478653/tab/reviews" target="_blank" rel="noopener" class="reviews__leave link-line" data-i18n="reviews.leave">Оставить отзыв</a>
         </div>
       </div>
     </section>
@@ -447,12 +426,12 @@
             <div class="field">
               <input type="text" id="name" name="name" placeholder=" " required autocomplete="name" />
               <label for="name" data-i18n="f.name">Ваше имя</label>
-              <span class="field__error" data-i18n="f.nameErr">Пожалуйста, укажите имя</span>
+              <span class="field__error" id="nameErr" data-i18n="f.nameErr">Пожалуйста, укажите имя</span>
             </div>
             <div class="field">
               <input type="tel" id="phone" name="phone" placeholder=" " required autocomplete="tel" inputmode="tel" />
               <label for="phone" data-i18n="c.phone">Телефон</label>
-              <span class="field__error" data-i18n="f.phoneErr">Укажите номер полностью</span>
+              <span class="field__error" id="phoneErr" data-i18n="f.phoneErr">Укажите номер полностью</span>
             </div>
             <div class="field field--select">
               <select id="topic" name="topic">
@@ -478,6 +457,7 @@
               <span class="check__box"></span>
               <span data-i18n="f.agree">Согласен на обработку персональных данных</span>
             </label>
+            <span class="check__error" id="agreeErr" data-i18n="f.agreeErr">Поставьте галочку, без согласия отправить заявку нельзя</span>
             <button type="submit" class="btn btn--light btn--full"><span data-i18n="f.submit">Отправить в WhatsApp</span></button>
             <p class="form__hint" data-i18n="f.hint">Откроется WhatsApp с готовым текстом заявки, останется нажать «Отправить».</p>
           </div>
@@ -522,11 +502,23 @@
     </div>
   </footer>
 
+  <!-- Телефон: быстрая связь внизу экрана, прячется у раздела «Контакты» -->
+  <div class="quickbar" id="quickbar">
+    <a href="tel:+77719078622" class="quickbar__btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span data-i18n="qb.call">Позвонить</span>
+    </a>
+    <a href="https://wa.me/77719078622" data-wa target="_blank" rel="noopener" class="quickbar__btn quickbar__btn--main">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
   <a href="#top" class="to-top" id="toTop" aria-label="Наверх" data-i18n-aria="aria.top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 
-  <script src="i18n.js?v=17"></script>
-  <script src="script.js?v=17"></script>
+  <script src="i18n.js?v=18"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
